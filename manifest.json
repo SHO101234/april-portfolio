@@ -1,5 +1,5 @@
 {
-  "name": "April — Graphic Designer Portfolio",
+  "name": "April \u2014 Graphic Designer Portfolio",
   "short_name": "April Portfolio",
   "start_url": "/",
   "scope": "/",
@@ -7,7 +7,17 @@
   "background_color": "#17130f",
   "theme_color": "#17130f",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/icon-a-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-a-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
