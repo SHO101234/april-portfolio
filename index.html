@@ -804,10 +804,10 @@ h1 .role::after{background:linear-gradient(90deg,transparent,var(--terra))}
    A bare viber:// link does nothing on desktop browsers without
    Viber, so Contact Me opens this card instead: chat if Viber is
    installed, copy the number if it is not. */
-.nav-links button.nav-cta{border:0;font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;min-height:40px}
+.nav-links button.nav-cta{border:0;font-size:13px;font-weight:600;letter-spacing:.02em;padding:7px 16px;border-radius:999px;min-height:36px;margin-left:6px}
 .nav-links button.nav-cta:hover{filter:brightness(1.12)}
 .nav-links button.nav-cta:focus-visible{outline:3px solid var(--terra);outline-offset:3px}
-@media(max-width:680px){.nav-links button.nav-cta{padding:9px 13px;font-size:13px}}
+@media(max-width:680px){.nav-links button.nav-cta{padding:7px 13px;font-size:12.5px;min-height:36px}}
 body.cp-lock{overflow:hidden}
 .cp{position:fixed;inset:0;z-index:130;display:grid;place-items:center;
   padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -3206,6 +3206,36 @@ html.theming .ped-beam,html.theming .ped-lamp::after{
 :root:not([data-theme="dark"]) .step-list li::before{color:var(--terra)}
 :root:not([data-theme="dark"]) .step-out small{color:var(--terra)}
 :root:not([data-theme="dark"]) .step-out b{color:var(--ink)}
+
+/* ===== Quieter hero: subtle lantern, calmer right visual =====
+   The lantern sits back so it never competes with the type; it
+   returns to full strength on hover/focus so the pull-cord theme
+   toggle stays easy to find. On the right, the orbiting designs
+   shrink a step, their shadows and sheen soften, and the phone
+   shadow eases — the phone and the left typography carry the hero. */
+.lamp-img{opacity:.72;transition:filter .5s ease,opacity .35s ease}
+.lamp-glow{opacity:.5}
+:root[data-theme="dark"] .lamp-glow{opacity:0}
+.lamp-pull{opacity:.82;transition:opacity .35s ease}
+.lamp:hover .lamp-img,.lamp:focus-visible .lamp-img{opacity:1}
+.lamp:hover .lamp-glow{opacity:.85}
+:root[data-theme="dark"] .lamp:hover .lamp-glow{opacity:0}
+.lamp:hover .lamp-pull,.lamp:focus-visible .lamp-pull{opacity:1}
+#orbit .orbit-card:nth-child(n){width:clamp(72px,7.4vw,86px);
+  box-shadow:8px 14px 26px rgba(70,45,28,.20)}
+#orbit .orbit-card::after{
+  background:linear-gradient(118deg,rgba(255,255,255,.09),rgba(255,255,255,0) 42%,rgba(43,32,22,.05) 88%)}
+#orbit .orbit-zoom{opacity:.82}
+.stage .phone{box-shadow:22px 34px 56px rgba(70,45,28,.26),inset 0 0 0 2px #4a423a,inset 3px 0 6px rgba(255,255,255,.14),inset -4px 0 8px rgba(0,0,0,.32)}
+.stage .screen::after{
+  background:linear-gradient(118deg,rgba(255,255,255,.10),rgba(255,255,255,0) 34%,rgba(255,255,255,0) 72%,rgba(255,255,255,.04))}
+@media(max-width:640px){
+  #orbit .orbit-card:nth-child(n){width:clamp(58px,15.5vw,68px);
+    box-shadow:6px 10px 20px rgba(70,45,28,.18)}
+}
+@media(prefers-reduced-motion:reduce){
+  .lamp-img,.lamp-pull{transition:none}
+}
 </style>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#17130f">
@@ -3281,7 +3311,7 @@ html.theming .ped-beam,html.theming .ped-lamp::after{
   <div>
     <h1><span class="hello">Hello, I'm</span><span class="script">April</span></h1>
     <p class="hero-role"><span>Senior Graphic Designer</span></p>
-    <p class="lead">I believe good design starts with understanding — the brand, the audience, and the message behind every project. With a strong eye for colour, typography and composition, I create visuals that are clear, balanced and memorable — made to communicate, not just to decorate.</p>
+    <p class="lead">I help brands and products in Myanmar look professional and memorable — a look people recognise at a glance and remember afterwards. Tell me what you're building, and I'll help it look the part.</p>
     <div class="hero-btns">
       <a class="btn btn-solid" href="#work">View My Work</a>
       <a class="btn btn-ghost" href="#contact">Let's Talk →</a>
@@ -4347,9 +4377,9 @@ if('IntersectionObserver' in window&&!reduced){
       var a=angle+i*(Math.PI*2/cards.length);
       var cos=Math.cos(a),sin=Math.sin(a); /* sin: +1 front, -1 back */
       var x=cos*rx,y=cy+sin*ry,depth=(sin+1)/2;
-      var s=0.86+0.22*depth;                 /* back .86 → front 1.08 */
-      var tz=sin*70;                         /* + perspective magnify */
-      var ryaw=cos*58;                       /* side cards angle away */
+      var s=0.82+0.18*depth;                 /* back .82 → front 1.00 */
+      var tz=sin*52;                         /* + perspective magnify */
+      var ryaw=cos*48;                       /* side cards angle away */
       var rpitch=-sin*9;                     /* front tips back, back tips fwd */
       var rroll=cos*6;                       /* slight orbit lean */
       cards[i].style.transform=
@@ -4362,7 +4392,7 @@ if('IntersectionObserver' in window&&!reduced){
          cards clear the phone, so nothing visibly pops. */
       var z=sin>0?String(6+Math.round(sin*3)):'1';
       if(cards[i]._z!==z){cards[i]._z=z;cards[i].style.zIndex=z;}
-      cards[i].style.opacity=(0.72+0.28*depth).toFixed(3);
+      cards[i].style.opacity=(0.58+0.34*depth).toFixed(3);
       /* Static CSS shadow on every device: repainting 8 shadows
          per frame was the orbit's most expensive part; depth still
          reads from scale, opacity and the rotateY foreshortening. */
