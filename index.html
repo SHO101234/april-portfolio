@@ -3335,6 +3335,20 @@ html.theming .ped-beam,html.theming .ped-lamp::after{
 @media(prefers-reduced-motion:reduce){
   .ped-media,.ped-frame .orbit-zoom{transition:none}
 }
+
+/* ===== About: breathing room around divider, tools, facts =====
+   The head's top rule stops short of the fixed lantern so the two
+   never touch; the tools line sits in muted gold with more air
+   between it and the qualification rows below. */
+#about .sec-head{margin-right:148px}
+#about .tools{margin-top:28px}
+#about .tools span{color:var(--bronze);letter-spacing:.02em}
+#about .tools span:not(:last-child)::after{color:var(--bronze);opacity:.55}
+#about .about-facts{margin-top:42px}
+@media(max-width:680px){
+  #about .sec-head{margin-right:104px}
+  #about .about-facts{margin-top:36px}
+}
 </style>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#17130f">
@@ -3518,8 +3532,8 @@ html.theming .ped-beam,html.theming .ped-lamp::after{
     <div class="about-txt reveal">
       <div class="sec-head" style="margin-bottom:30px"><span class="kicker">About Me</span>
         <h2>Design that speaks <em>before words do</em></h2></div>
-      <p>Hello, I'm <b>April Tin Kyaing</b>, a <b>senior graphic designer</b> based in Myanmar. Before I start on any design, I take time to understand the business behind it — what it offers, who it is for, and what the design needs to say. That understanding guides every choice that follows, from the first layout to the final file.</p>
-      <p>My work comes down to the basics done well: colour, typography and composition that work together, and close attention to the small details people only notice when they are wrong. I keep communication clear throughout a project, keep the look consistent across every piece, and I take deadlines seriously — good design should arrive on time, ready to use.</p>
+      <p>Hello, I'm <b>April Tin Kyaing</b>, a <b>senior graphic designer</b> based in Myanmar. I start by asking what the business needs and who will see the design — then I build around that, not around decoration.</p>
+      <p>Colour, typography and layout have to work together; if something looks off, I fix it before it ships. I reply clearly, keep every piece consistent, and deliver on the date we agreed.</p>
       <div class="tools"><span>Photoshop</span><span>After Effects</span><span>Premiere Pro</span></div>
       <dl class="about-facts">
         <div><dt>Qualification</dt><dd>Diploma in Graphic Design candidate, Lincoln University College (Malaysia) · MIGT<br>Diploma in Graphic Design — MMDC</dd></div>
