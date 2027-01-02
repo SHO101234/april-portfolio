@@ -1,4 +1,4 @@
-const CACHE = "april-portfolio-v15";
+const CACHE = "april-portfolio-v16";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/manifest.json", "/icon-a-192.png", "/icon-a-512.png"])).then(() => self.skipWaiting()));
 });
