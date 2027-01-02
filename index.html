@@ -3324,8 +3324,6 @@ body.ring-entered .hero{animation:heroZoomIn .75s cubic-bezier(.22,1,.36,1)}
 .fan-cat{letter-spacing:.28em;text-transform:uppercase;font-size:11px;font-weight:800;color:#c8a45d;margin-top:3px}
 :root:not([data-theme="dark"]) .fan-title{color:var(--ink)}
 :root:not([data-theme="dark"]) .fan-cat{color:var(--terra)}
-.fan-hint{text-align:center;color:rgba(243,233,216,.55);font-size:13.5px;margin:10px 0 0}
-:root:not([data-theme="dark"]) .fan-hint{color:var(--muted)}
 @media(max-width:680px){
   .fan-stage{height:520px}
   .fan-card{width:min(236px,62vw)}
@@ -3456,7 +3454,6 @@ body.ring-entered .hero{animation:heroZoomIn .75s cubic-bezier(.22,1,.36,1)}
       <button type="button" class="fan-arrow fan-next" id="fanNext" aria-label="Next design">›</button>
     </div>
     <div class="fan-caption"><div class="fan-title" id="fanTitle">V Black</div><div class="fan-cat" id="fanCat">Perfume Design</div></div>
-    <p class="fan-hint">Swipe or tap a side card · tap the centre card to zoom</p>
   </div>
 </section>
 
@@ -4048,8 +4045,11 @@ body.ring-entered .hero{animation:heroZoomIn .75s cubic-bezier(.22,1,.36,1)}
     rim.intensity=p*3.4;
     glow.intensity=26-p*10;
 
-    /* camera: straight down from high above, curving inside the rings */
-    var topD=fitDistance();
+    /* camera: starts higher above the rings — the whole orbit seen from
+       a greater height — then descends and curves inside as before.
+       Phones get a gentler raise so the rings stay readable. */
+    var aspectNow=window.innerWidth/Math.max(1,window.innerHeight);
+    var topD=fitDistance()*(aspectNow>=1.1?1.34:aspectNow>=0.8?1.24:1.15);
     var elev=(Math.PI/2-0.035)*(1-p)+0.17*p;
     var azim=0.02*(1-p)+0.78*p+Math.sin(t*0.1)*0.012;
     var dist=topD*(1-p)+6.0*p;
